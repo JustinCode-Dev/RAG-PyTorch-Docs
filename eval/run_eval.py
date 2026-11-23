@@ -47,7 +47,11 @@ if __name__ == "__main__":
     load = load_file(source)
     text = load["text"]
     path = load["path"]
-    chunks = chunking_fixed_size(text, path, chunk_size=500, overlap=100)
+
+    chunk_size = 500
+    overlap = 100
+    chunks = chunking_fixed_size(text, path, chunk_size, overlap)
+
     retrieval_result = {}
     for query in question:
         q_id = query["id"]
@@ -56,14 +60,34 @@ if __name__ == "__main__":
 
     output = ranking(question, retrieval_result)
     print(output)
-    
     mrr = MRR(output.values())
     print(mrr)
-    for i in range(1, 11):
-        print("---"*30)
-        print(f"recall_{i}k")
-        recallk = recall_k(output.values(), k=i)
-        print(recallk)
+
+    eval_result = {
+        "n_questions": 9,
+        "method": "Dense",
+        "model_embedding": "all-MiniLM-L6-v2",
+        "chunking": "fixed_size",
+        "chunk_size": chunk_size, 
+        "overlap": overlap,
+        "retrieval_k": 10,
+        "chunk_count": len(chunks),
+        "file_count": len({c["path"] for c in chunks}),
+        "rank": output,
+        "MRR": round(mrr, 4),
+        "recall": {i: round(recall_k(output.values(), k=i), 4) for i in range(1, 11)},
+        "hash_commit": "5277794075fd393cf24f139ac978f96bc06b5aa3"
+    }
+
+    path = "result/dense_fixed_1file.json"
+    with open(path, "w", encoding="utf-8") as file:
+        json.dump(eval_result, file, indent=2)
+    
+    #for i in range(1, 11):
+    #    print("---"*30)
+    #    print(f"recall_{i}k")
+    #    recallk = recall_k(output.values(), k=i)
+    #    print(recallk)
     #key = "q003"
     #debug = debug_output(output, retrieval_result, key, k=10)
     #print(debug)
