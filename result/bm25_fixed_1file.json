@@ -1,9 +1,7 @@
 {
   "n_questions": 9,
-  "method": "Dense",
-  "model_embedding": "all-MiniLM-L6-v2",
+  "method": "bm25",
   "chunking": "fixed_size",
-  "tokenizer": "lower+whitespace",
   "chunk_size": 500,
   "overlap": 100,
   "retrieval_k": 10,
@@ -23,14 +21,8 @@
   "MRR": 0.5222,
   "recall": {
     "1": 0.4444,
-    "2": 0.4444,
     "3": 0.4444,
-    "4": 0.6667,
     "5": 0.7778,
-    "6": 0.7778,
-    "7": 0.7778,
-    "8": 0.7778,
-    "9": 0.7778,
     "10": 0.7778
   },
   "hash_commit": "5277794075fd393cf24f139ac978f96bc06b5aa3"
