@@ -2,6 +2,7 @@
   "n_questions": 9,
   "method": "bm25",
   "chunking": "fixed_size",
+  "tokenizer": "lower+whitespace",
   "chunk_size": 500,
   "overlap": 100,
   "retrieval_k": 10,
@@ -25,5 +26,5 @@
     "5": 0.7778,
     "10": 0.7778
   },
-  "hash_commit": "5277794075fd393cf24f139ac978f96bc06b5aa3"
+  "commit_hash": "5277794075fd393cf24f139ac978f96bc06b5aa3"
 }
