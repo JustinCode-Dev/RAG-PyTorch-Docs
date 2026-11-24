@@ -1,0 +1,62 @@
+[
+  {
+    "id": "q001",
+    "question": "Which call computes the derivatives of the loss with respect to the parameters?",
+    "source": "basics/autogradqs_tutorial.py",
+    "answer_snippet": "``loss.backward()``, and then retrieve"
+  },
+  {
+    "id": "q002",
+    "question": "How can I stop PyTorch from tracking operations when I only need a forward pass?",
+    "source": "basics/autogradqs_tutorial.py",
+    "answer_snippet": "``torch.no_grad()`` block"
+  },
+  {
+    "id": "q003",
+    "question": "Besides a context manager, how do I get a tensor that no longer tracks gradients?",
+    "source": "basics/autogradqs_tutorial.py",
+    "answer_snippet": "use the ``detach()`` method"
+  },
+  {
+    "id": "q004",
+    "question": "Why do gradient values keep growing if I call backward repeatedly?",
+    "source": "basics/autogradqs_tutorial.py",
+    "answer_snippet": "PyTorch **accumulates"
+  },
+  {
+    "id": "q005",
+    "question": "What must I pass in order to run backward several times on the same graph?",
+    "source": "basics/autogradqs_tutorial.py",
+    "answer_snippet": "``retain_graph=True`` to the"
+  },
+  {
+    "id": "q006",
+    "question": "Why can't I read the grad of some tensors in my graph?",
+    "source": "basics/autogradqs_tutorial.py",
+    "answer_snippet": "only obtain the ``grad`` properties"
+  },
+  {
+    "id": "q007",
+    "question": "Where does a tensor keep the reference to how it was computed?",
+    "source": "basics/autogradqs_tutorial.py",
+    "answer_snippet": "``grad_fn`` property"
+  },
+  {
+    "id": "q008",
+    "question": "Is the computation graph fixed, or can it change between iterations?",
+    "source": "basics/autogradqs_tutorial.py",
+    "answer_snippet": "DAGs are dynamic"
+  },
+  {
+    "id": "q009",
+    "question": "What algorithm adjusts model weights using the gradient of the loss?",
+    "source": "basics/autogradqs_tutorial.py",
+    "answer_snippet": "most frequently used algorithm"
+  },
+  {
+    "id": "q010",
+    "question": "How do I train a model across multiple GPUs with DistributedDataParallel?",
+    "source": null,
+    "answer_snippet": null
+  }
+]
