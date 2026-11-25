@@ -1,0 +1,30 @@
+{
+  "n_questions": 9,
+  "method": "bm25",
+  "chunking": "fixed_size",
+  "tokenizer": "regex_w+",
+  "chunk_size": 500,
+  "overlap": 100,
+  "retrieval_k": 10,
+  "chunk_count": 25,
+  "file_count": 1,
+  "rank": {
+    "q001": 1,
+    "q002": 8,
+    "q003": null,
+    "q004": 1,
+    "q005": 1,
+    "q006": 3,
+    "q007": 3,
+    "q008": 1,
+    "q009": 1
+  },
+  "MRR": 0.6435,
+  "recall": {
+    "1": 0.5556,
+    "3": 0.7778,
+    "5": 0.7778,
+    "10": 0.8889
+  },
+  "commit_hash": "5277794075fd393cf24f139ac978f96bc06b5aa3"
+}
