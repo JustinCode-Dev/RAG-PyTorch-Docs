@@ -4,10 +4,11 @@ from pathlib import Path
 from src.chunker import chunking_fixed_size
 import numpy as np
 import json
+import re
 
 def bm25(question, chunks, k):
-    tokenized_chunk = [chunk["text"].lower().split() for chunk in chunks]
-    tokenized_query = question.lower().split()
+    tokenized_chunk = [re.findall(r"\w+", chunk["text"].lower()) for chunk in chunks]
+    tokenized_query = re.findall(r"\w+", question.lower())
     bm25_chunk = BM25Okapi(tokenized_chunk)
     score = bm25_chunk.get_scores(tokenized_query)
     k = min(k, len(chunks))
@@ -18,6 +19,7 @@ def bm25(question, chunks, k):
         search_hit = {
             "rank": rank,
             "score": float(score[i]),
+            "chunk_id": chunks[i]["chunk_id"],
             "text": chunks[i]["text"],
             "path": chunks[i]["path"]
         }
