@@ -1,5 +1,6 @@
 from src.load import load_file
 from pathlib import Path
+import re
 
 def chunking_fixed_size(text, source, chunk_size, overlap):
     if chunk_size <= 0:
@@ -28,61 +29,72 @@ def chunking_fixed_size(text, source, chunk_size, overlap):
     
     return result
 
-def _recursive_split(text ,separators, chunk_size, overlap):
+def _split_keep_sep(text, separators):
+    if separators == "":
+        return list(text)
+    parts = re.split(f"({re.escape(separators)})", text)
+
+    result = []
+    for i in range(0, len(parts), 2):
+        if i + 1 < len(parts) and parts[i].strip():
+            result.append(parts[i] + parts[i+1])
+    if parts[-1].strip():
+        result.append(parts[-1])
+    return result
+
+def _split_units(text, separators, chunk_size):
     if separators is None:
-        separators = ["\n\n", "\n", " ", ""]
-
+            separators = ["\n\n", "\n", " ", ""]
+    
     if len(text) <= chunk_size:
-        return [text.strip()] if text.strip() else []
-
+        return [text] if text.strip() else []
+    
     selected_sep = ""
     remaining_seps = []
+        
     for i in range(len(separators)):
         if separators[i] in text:
             selected_sep = separators[i]
             remaining_seps = separators[i+1:]
             break
 
-    if selected_sep != "":
-        splits = text.split(selected_sep)
-    else:
-        splits = list(text)
+    units = []
 
+    for piece in _split_keep_sep(text, selected_sep):
+        if len(piece) > chunk_size:
+            units.extend(_split_units(piece, remaining_seps, chunk_size))
+        elif piece.strip():
+            units.append(piece)
+
+    return units
+            
+def _pack_chunks(text ,separators, chunk_size, overlap):
+    if separators is None:
+        separators = ["\n\n", "\n", " ", ""]
+
+    units = _split_units(text, separators, chunk_size)
+    
     current_chunk = []
     chunks = []
     current_len = 0
 
-    for piece in splits:
-        if len(piece) > chunk_size:
-            if current_chunk:
-                chunks.append(selected_sep.join(current_chunk))
-                current_chunk = []
-                current_len = 0
-            chunks.extend(_recursive_split(piece, remaining_seps, chunk_size, overlap))
-        else:
-            if len(current_chunk) == 0:
-                added_len = len(piece)
-            else:
-                added_len = len(piece) + len(selected_sep)
+    for piece in units:
+        if current_len + len(piece) > chunk_size and current_chunk:
+            chunks.append("".join(current_chunk).strip())
 
-            if current_len + added_len > chunk_size and current_chunk:
-                chunks.append(selected_sep.join(current_chunk))
+            while current_chunk and (current_len > overlap or current_len + len(piece) > chunk_size):
+                removed = current_chunk.pop(0)
+                current_len -= len(removed)
 
-                while current_chunk and (current_len > overlap or current_len + len(piece) + len(selected_sep) > chunk_size):
-                    removed = current_chunk.pop(0)
-                    current_len -= len(removed)
-                    if current_chunk:
-                        current_len -= len(selected_sep)
+        current_chunk.append(piece)
+        current_len += len(piece)
 
-            current_chunk.append(piece)
-            current_len += len(piece)
-            if len(current_chunk) > 1:
-                current_len += len(selected_sep)
     if current_chunk:
-        chunks.append(selected_sep.join(current_chunk))
+        chunks.append("".join(current_chunk).strip())
+
     return chunks
 
-def recursive_chunks(text, source, chunk_size=500, overlap=100, separators=None):
+def recursive_chunks(text, source, chunk_size=500, overlap=100, separators=["\n\n", "\n", " ", ""]):
     if chunk_size <= 0:
         raise ValueError("chunk_size must be greater than 0")
     if overlap >= chunk_size:
@@ -90,7 +102,7 @@ def recursive_chunks(text, source, chunk_size=500, overlap=100, separators=None)
     if overlap < 0:
         raise ValueError("overlap must be 0 or greater")
 
-    raw_chunks = _recursive_split(text, separators, chunk_size, overlap)
+    raw_chunks = _pack_chunks(text, separators, chunk_size, overlap)
 
     result = []
     for text_chunk in raw_chunks:
@@ -110,9 +122,10 @@ if __name__ == "__main__":
     load = load_file(path)
     text = load["text"]
     source = load["path"]
+    
+    #recursive = _recursive_split(text ,separators, chunk_size=500, overlap=100)
+    recursive = recursive_chunks(text, source, chunk_size=500, overlap=100)
+    print(recursive)
 
-    dummy_text = "aaa bbb ccc ddd"
-    recursive = _recursive_split(dummy_text, separators, chunk_size=7, overlap=3)
     #result = chunking_fixed_size(text, source, chunk_size=500, overlap=100)
     #print(result)
-    print(recursive)
