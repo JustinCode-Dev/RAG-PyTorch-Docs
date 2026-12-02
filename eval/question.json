@@ -45,7 +45,7 @@
     "id": "q008",
     "question": "Is the computation graph fixed, or can it change between iterations?",
     "source": "basics/autogradqs_tutorial.py",
-    "answer_snippet": "DAGs are dynamic"
+    "answer_snippet": "you can change the shape, size and operations at every iteration if"
   },
   {
     "id": "q009",
