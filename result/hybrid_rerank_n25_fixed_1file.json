@@ -1,0 +1,33 @@
+{
+  "n_questions": 9,
+  "method": "hybrid_rrf+rerank",
+  "chunking": "fixed_size",
+  "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "candidate_n": 25,
+  "chunk_size": 500,
+  "overlap": 100,
+  "retrieval_k": 10,
+  "rrf_c": 60,
+  "candidate_k": 25,
+  "chunk_count": 25,
+  "file_count": 1,
+  "rank": {
+    "q001": 1,
+    "q002": 5,
+    "q003": null,
+    "q004": 2,
+    "q005": 1,
+    "q006": 8,
+    "q007": 2,
+    "q008": 1,
+    "q009": 1
+  },
+  "MRR": 0.5917,
+  "recall": {
+    "1": 0.4444,
+    "3": 0.6667,
+    "5": 0.7778,
+    "10": 0.8889
+  },
+  "commit_hash": "5277794075fd393cf24f139ac978f96bc06b5aa3"
+}

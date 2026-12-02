@@ -1,0 +1,30 @@
+{
+  "n_questions": 9,
+  "method": "Dense",
+  "model_embedding": "all-MiniLM-L6-v2",
+  "chunking": "recursive",
+  "chunk_size": 500,
+  "overlap": 100,
+  "retrieval_k": 10,
+  "chunk_count": 26,
+  "file_count": 1,
+  "rank": {
+    "q001": 1,
+    "q002": 2,
+    "q003": 6,
+    "q004": 1,
+    "q005": 1,
+    "q006": 1,
+    "q007": 1,
+    "q008": 4,
+    "q009": 1
+  },
+  "MRR": 0.7685,
+  "recall": {
+    "1": 0.6667,
+    "3": 0.7778,
+    "5": 0.8889,
+    "10": 1.0
+  },
+  "commit_hash": "5277794075fd393cf24f139ac978f96bc06b5aa3"
+}

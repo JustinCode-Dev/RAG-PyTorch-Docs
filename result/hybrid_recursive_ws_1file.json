@@ -1,0 +1,33 @@
+{
+  "n_questions": 9,
+  "method": "hybrid_rrf",
+  "chunking": "recursive",
+  "tokenizer": "lower+whitespace",
+  "model_embedding": "all-MiniLM-L6-v2",
+  "chunk_size": 500,
+  "overlap": 100,
+  "retrieval_k": 10,
+  "rrf_c": 60,
+  "candidate_k": 26,
+  "chunk_count": 26,
+  "file_count": 1,
+  "rank": {
+    "q001": 1,
+    "q002": 1,
+    "q003": null,
+    "q004": 1,
+    "q005": 1,
+    "q006": 4,
+    "q007": 1,
+    "q008": 1,
+    "q009": 1
+  },
+  "MRR": 0.8056,
+  "recall": {
+    "1": 0.7778,
+    "3": 0.7778,
+    "5": 0.8889,
+    "10": 0.8889
+  },
+  "commit_hash": "5277794075fd393cf24f139ac978f96bc06b5aa3"
+}
