@@ -11,6 +11,8 @@
   "candidate_k": 26,
   "chunk_count": 26,
   "file_count": 1,
+  "corpus_root": "data/beginner_source",
+  "corpus_files": ["basics/autogradqs_tutorial.py"],
   "rank": {
     "q001": 1,
     "q002": 1,
