@@ -1,5 +1,6 @@
 {
   "n_questions": 9,
+  "question_path": "eval/question.json",
   "method": "Dense",
   "model_embedding": "all-MiniLM-L6-v2",
   "chunking": "recursive",

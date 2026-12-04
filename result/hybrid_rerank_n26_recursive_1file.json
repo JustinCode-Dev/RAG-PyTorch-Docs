@@ -1,5 +1,6 @@
 {
   "n_questions": 9,
+  "question_path": "eval/question.json",
   "method": "hybrid_rrf+rerank",
   "chunking": "recursive",
   "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",

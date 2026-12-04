@@ -1,5 +1,6 @@
 {
   "n_questions": 9,
+  "question_path": "eval/question.json",
   "method": "bm25",
   "chunking": "fixed_size",
   "tokenizer": "regex_w+",
