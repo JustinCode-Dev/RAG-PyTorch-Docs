@@ -63,7 +63,7 @@
     "id": "q011",
     "question": "How does a PyTorch Tensor differ from a NumPy array?",
     "source": "examples_tensor/polynomial_tensor.py",
-    "answer_snippet": "a PyTorch Tensor can run on either CPU or GPU"
+    "answer_snippet": "can run on either CPU or GPU"
   },
   {
     "id": "q012",
@@ -75,43 +75,43 @@
     "id": "q013",
     "question": "Why do practitioners usually avoid using the sigmoid activation function in deep networks?",
     "source": "nlp/deep_learning_tutorial.py",
-    "answer_snippet": "the gradient *vanishes* very quickly as the absolute value"
+    "answer_snippet": "gradient *vanishes* very quickly"
   },
   {
     "id": "q014",
     "question": "What is the main difference between nn.NLLLoss() and nn.CrossEntropyLoss() in PyTorch?",
     "source": "nlp/deep_learning_tutorial.py",
-    "answer_snippet": "nn.CrossEntropyLoss() is the same as NLLLoss(), except it does the log"
+    "answer_snippet": "same as NLLLoss(), except it does the log"
   },
   {
     "id": "q015",
     "question": "Why are dense word embeddings preferred over one-hot encodings for representing words?",
     "source": "nlp/word_embeddings_tutorial.py",
-    "answer_snippet": "treats all words as independent entities with no relation"
+    "answer_snippet": "treats all words as independent entities"
   },
   {
     "id": "q016",
     "question": "Which tensor data type is required when indexing into a torch.nn.Embedding lookup table?",
     "source": "nlp/word_embeddings_tutorial.py",
-    "answer_snippet": "To index into this table, you must use torch.LongTensor"
+    "answer_snippet": "you must use torch.LongTensor"
   },
   {
     "id": "q017",
     "question": "How does a CBOW model differ from a standard sequential language model?",
     "source": "nlp/word_embeddings_tutorial.py",
-    "answer_snippet": "CBOW is not sequential and does not have to be probabilistic"
+    "answer_snippet": "CBOW is not sequential"
   },
   {
     "id": "q018",
     "question": "Which Ray Tune scheduler stops poorly performing trials early using successive halving?",
     "source": "hyperparameter_tuning_tutorial.py",
-    "answer_snippet": "ASHAScheduler"
+    "answer_snippet": "ASHAScheduler`` uses the Asynchronous Successive"
   },
   {
     "id": "q019",
     "question": "How can multiple Ray Tune trials share a single GPU concurrently?",
     "source": "hyperparameter_tuning_tutorial.py",
-    "answer_snippet": "set ``gpus_per_trial = 0.5`` to schedule two concurrent trials per GPU"
+    "answer_snippet": "``gpus_per_trial = 0.5``"
   },
   {
     "id": "q020",
