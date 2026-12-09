@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 
 def load_file(root_dir, allowed_ext=(".py", ".md", ".rst", ".txt")):
     main_path = Path(root_dir)
@@ -14,7 +15,7 @@ def load_file(root_dir, allowed_ext=(".py", ".md", ".rst", ".txt")):
                     continue
 
                 document.append({
-                    "text": text,
+                    "text":re.sub(r"`([^<`]+?)\s*<[^>]*>`_{1,2}", r"\1", text),
                     "path": Path(*file_path.parts[2:]).as_posix()
                 })
 
@@ -28,4 +29,4 @@ def load_file(root_dir, allowed_ext=(".py", ".md", ".rst", ".txt")):
 if __name__ == "__main__":
     root_dir = "data/beginner_source"
     text = load_file(root_dir, allowed_ext=(".py", ".md", ".rst", ".txt"))
-    #print(text)
+    print(text)
