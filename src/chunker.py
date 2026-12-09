@@ -94,7 +94,7 @@ def _pack_chunks(text ,separators, chunk_size, overlap):
 
     return chunks
 
-def recursive_chunks(text, source, chunk_size=500, overlap=100, separators=["\n\n", "\n", " ", ""]):
+def recursive_split(text, source, chunk_size=500, overlap=100, separators=["\n\n", "\n", " ", ""]):
     if chunk_size <= 0:
         raise ValueError("chunk_size must be greater than 0")
     if overlap >= chunk_size:
@@ -111,21 +111,23 @@ def recursive_chunks(text, source, chunk_size=500, overlap=100, separators=["\n\
             result.append({
                 "text" : clean_chunk,
                 "path" : source,
-                "chunk_id" : f"{source}::{len(result)}"
+                "chunk_id" : f"{source}::{len(result)}",
             })
             
     return result
 
 if __name__ == "__main__":
-    path = Path("data/beginner_source/basics/autogradqs_tutorial.py")
+    root_dir = "data/beginner_source"
     separators = ["\n\n", "\n", " ", ""]
-    load = load_file(path)
-    text = load["text"]
-    source = load["path"]
-    
+    load = load_file(root_dir)
+    docs = []
+    for doc in load:
+        text = doc["text"]
+        source = doc["path"]
+        docs.extend(recursive_split(text, source, chunk_size=500, overlap=100))
+
+    print(docs)
     #recursive = _recursive_split(text ,separators, chunk_size=500, overlap=100)
-    recursive = recursive_chunks(text, source, chunk_size=500, overlap=100)
-    print(recursive)
 
     #result = chunking_fixed_size(text, source, chunk_size=500, overlap=100)
-    #print(result)
+    #print(result) data/beginner_source/basics/autogradqs_tutorial.py
