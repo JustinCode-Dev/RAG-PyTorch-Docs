@@ -1,7 +1,7 @@
 from src.load import load_file
-from src.chunker import chunking_fixed_size
+from src.chunker import chunking_fixed_size, recursive_split
 from src.bm25 import bm25
-from src.embed import embedding
+from src.embed import embedding, load_index
 from sentence_transformers import SentenceTransformer
 from pathlib import Path
 import json
@@ -30,21 +30,3 @@ def rrf(dense_result, bm25_result, k= 10, c=60):
     ]
 
     return final_result
-
-if __name__ == "__main__":
-    model = SentenceTransformer("all-MiniLM-L6-v2", local_files_only=True)
-    path = Path("data/beginner_source/basics/autogradqs_tutorial.py")
-    with open("eval/question.json", "r", encoding="utf-8") as f:
-        question = json.load(f)
-
-    load = load_file(path)
-    chunks = chunking_fixed_size(load["text"], load["path"], chunk_size=500, overlap=100)
-
-    for item in question:
-        query = item["question"]
-        q_id = item["id"]
-        dense_retrieval = embedding(model, query, chunks, k=len(chunks))
-        bm25_retrieval = bm25(query, chunks, k=len(chunks)) 
-
-    rrr_result = rrf(dense_retrieval, bm25_retrieval)
-    print(rrr_result)
