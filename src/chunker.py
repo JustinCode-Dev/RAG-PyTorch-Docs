@@ -126,8 +126,4 @@ if __name__ == "__main__":
         source = doc["path"]
         docs.extend(recursive_split(text, source, chunk_size=500, overlap=100))
 
-    print(docs)
-    #recursive = _recursive_split(text ,separators, chunk_size=500, overlap=100)
-
-    #result = chunking_fixed_size(text, source, chunk_size=500, overlap=100)
-    #print(result) data/beginner_source/basics/autogradqs_tutorial.py
+    print(len(docs))
