@@ -6,18 +6,24 @@ import torch
 import json
 import numpy as np
 
-def encode_and_save(model, chunks, emb_path="cache/chunk_embeddings.npy", chunks_path="cache/chunks.json"):
-    text = [c["text"] for c in chunks]
-    embeddings = model.encode(text)
-    np.save(emb_path, embeddings)
-    with open(chunks_path, "w", encoding="utf-8") as f:
+ROOT_DIR = Path(__file__).resolve().parent.parent
+
+def encode_and_save(model, chunks, emb_path="chunk_embeddings.npy", chunks_path="chunks.json"):
+    target_folder = ROOT_DIR / "cache"
+    target_folder.mkdir(parents=True, exist_ok=True)
+
+    texts = [c["text"] for c in chunks]
+    embeddings = model.encode(texts)
+    np.save(target_folder/emb_path, embeddings)
+    with open(target_folder/chunks_path, "w", encoding="utf-8") as f:
         json.dump(chunks, f, ensure_ascii=False, indent=2)
 
     return embeddings
 
-def load_index(emb_path="cache/chunk_embeddings.npy", chunks_path="cache/chunks.json"):
-    embeddings = np.load(emb_path)
-    with open(chunks_path, "r", encoding="utf-8") as f:
+def load_index(emb_path="chunk_embeddings.npy", chunks_path="chunks.json"):
+    CACHE_DIR = ROOT_DIR / "cache"
+    embeddings = np.load(CACHE_DIR / emb_path)
+    with open(CACHE_DIR / chunks_path, "r", encoding="utf-8") as f:
         chunks = json.load(f)
     return chunks, embeddings
 
@@ -41,17 +47,3 @@ def embedding(model, question, chunks, embed_file, k=3):
         result.append(data)
     
     return result
-
-if __name__ == "__main__":
-    model = SentenceTransformer("all-MiniLM-L6-v2", local_files_only=True)
-    path = Path("data/beginner_source/basics/autogradqs_tutorial.py")
-    with open("eval/question.json", "r", encoding="utf-8") as f:
-        question = json.load(f)
-
-    load = load_file(path)
-    chunks = chunking_fixed_size(load["text"], load["path"], chunk_size=500, overlap=100)
-
-    for i in range(len(question)):
-        quest = question[i]["question"]
-        embed = embedding(model, quest, chunks, k=3)
-        print(embed)
