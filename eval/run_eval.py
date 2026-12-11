@@ -85,9 +85,9 @@ if __name__ == "__main__":
     model_name_dense = "all-MiniLM-L6-v2"
     model_name_rerank = "cross-encoder/ms-marco-MiniLM-L6-v2"
     model_name_rerank2 = "BAAI/bge-reranker-base"
-    model_dense = SentenceTransformer(model_name_dense, local_files_only=True)
-    model_rerank = CrossEncoder(model_name_rerank, local_files_only=True)
-    model_rerank2 = CrossEncoder(model_name_rerank2, local_files_only=True)
+    model_dense = SentenceTransformer(model_name_dense)
+    model_rerank = CrossEncoder(model_name_rerank)
+    model_rerank2 = CrossEncoder(model_name_rerank2)
 
     with open("eval/question.json", "r", encoding="utf-8") as f:
         questions = json.load(f)
@@ -103,8 +103,8 @@ if __name__ == "__main__":
     corpus_root = "data/beginner_source"
     q_path = "eval/question.json"
     q_corpus_path = "eval/question_full_corpus.json"
-    emb_file = "cache/chunk_embeddings.npy"
-    chunks_file = "cache/chunks.json"
+    emb_file = "chunk_embeddings.npy"
+    chunks_file = "chunks.json"
     retrieval_k = 30
     rerank_k = 10
     ks = [1, 3, 5, 10]
