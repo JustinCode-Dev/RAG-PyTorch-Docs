@@ -32,7 +32,7 @@ Strict rules:
 
 @st.cache_resource
 def load_model(model_name_dense):
-    return SentenceTransformer(model_name_dense, local_files_only=True)
+    return SentenceTransformer(model_name_dense)
 
 @st.cache_resource
 def load_data(corpus_root="data/beginner_source", chunk_size=700, overlap=120):
