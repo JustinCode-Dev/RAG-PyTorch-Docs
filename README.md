@@ -1,4 +1,9 @@
 # RAG Pytorch Docs
+
+
+https://github.com/user-attachments/assets/c0a07e64-b9f8-4e2e-bd93-1991d2c1c8e8
+
+
 RAG from scratch over PyTorch tutorials: BM25 vs dense vs hybrid vs reranker, with retrieval evaluation.
 
 ## Table of Contents
