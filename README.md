@@ -87,16 +87,15 @@ RAG from scratch over PyTorch tutorials: BM25 vs dense vs hybrid vs reranker, wi
 | Dense Retrieval | 0.3545 | 0.2105 | 0.4211 | 0.4211 | **0.7368** | **2** |
 | BM25 Retrieval | 0.4163 | 0.2632 | 0.5263 | 0.6316 | 0.6842 | 5 |
 | Hybrid Retrieval | **0.5876** | **0.4737** | **0.6842** | **0.7368** | **0.7368** | 3 |
-| Hybrid Retrieval + Cross-Encoder Rerank | 0.5591 | **0.4737** | 0.5789 | 0.6842 | 0.6842 | 3 |
-
->[!NOTE] 
->For the Hybrid Retrieval + Cross-Encoder Rerank I'm using the result from hybrid_rerank_n30_recursive_full_corpus_model2.json, model `BAAI/bge-reranker-base`.
+| Hybrid + Rerank (`BAAI/bge-reranker-base`) | 0.5591 | **0.4737** | 0.5789 | 0.6842 | 0.6842 | 3 |
+| Hybrid + Rerank (`ms-marco-MiniLM-L6-v2`) | 0.396 | 0.2105 | 0.5789 | 0.6316 | 0.6316 | 3 |
 
 ## Observation
 
 * Based on the results, questions 3, 8, and 13 were consistently labeled `None` across the tested methods, with the exception of question 13 under the dense method, where it was retrieved at rank 28.
 * In the evaluation, BM25 produced the highest number of `None` results. This aligns with its lexical (keyword-based) nature, where queries using synonyms or paraphrased terms fail to match exact keywords in the documents.
 * Dense retrieval produced the fewest `None` results (2), one fewer than hybrid and rerank retrieval (3). However, this does not indicate that dense outperforms hybrid or rerank, as both achieved **higher MRR and Recall** scores. Given the relatively small test set (20 questions), this difference of a single item may simply be noise.
+* The results show that `BAAI/bge-reranker-base` achieved **higher MRR and Recall** scores than `ms-marco-MiniLM-L6-v2`. This is likely because `ms-marco-MiniLM-L6-v2` is a smaller, distilled model (6 layers, ~22M parameters) built for speed and trained almost exclusively on MS MARCO, whereas `BAAI/bge-reranker-base` has more capacity (12 layers, ~278M parameters) and was trained on a broader, more diverse mix of datasets.
 
 ### Hypothesis
 The missed retrievals labeled None may be partially caused by the strictness of **substring matching** rather than a complete retrieval failure. There are different approaches to filter each retrieved chunk, such as LLM-as-a-judge or embedding similarity, each of which could lead to different results. 
