@@ -1,6 +1,3 @@
-import json
-
-
 def MRR(rank):
     if not rank:
         return 0
