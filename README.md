@@ -19,8 +19,8 @@ RAG from scratch over PyTorch tutorials: BM25 vs dense vs hybrid vs reranker, wi
 ## Installation
 1. Clone the repository
     ```bash
-    git clone https://github.com/JustinCode-Dev/RAG-Pytorch-Docs.git
-    cd RAG-Pytorch-Docs
+    git clone https://github.com/JustinCode-Dev/RAG-PyTorch-Docs.git
+    cd RAG-PyTorch-Docs
     ```
 2. Create a virtual environment
     ```bash
@@ -51,7 +51,7 @@ RAG from scratch over PyTorch tutorials: BM25 vs dense vs hybrid vs reranker, wi
     Remove-Item -Recurse -Force _tmp_tutorials
     ```
 5. Pull the model from Ollama
-   ```bash
+    ```bash
     ollama pull gemma4:e4b
     ```
     >[!IMPORTANT] 
